@@ -29,9 +29,6 @@ plugins {
 org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
 android.useAndroidX=true
 kotlin.code.style=official
-
-4. .github/workflows/build.yml
-
 name: Build APK
 
 on:
@@ -43,25 +40,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-
-      - uses: android-actions/setup-android@v3
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
-
-      - name: Build debug APK
-        run: gradle assembleDebug --no-daemon
-
+      - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: PhoneAgent-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: app-debug
+          path: app/build/outputs/apk/debug/*.apk
+app/build/outputs/apk/debug/app-debug.apk
 
 5. app/build.gradle.kts
 
